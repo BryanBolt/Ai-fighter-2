@@ -1589,7 +1589,7 @@ miniquad_add_plugin({
         if (kind === 19) s = String(new URLSearchParams(location.search).get("meteo") || "").replace(/[^a-z0-9_]/gi, "").slice(0, 16); // ?labo=etage&meteo=pluie_fine : meteo imposee
         if (kind === 20) s = String(new URLSearchParams(location.search).get("saison") || "").replace(/[^a-z0-9_]/gi, "").slice(0, 16); // ?labo=etage&saison=hiver : saison imposee
         if (kind === 21) s = String(new URLSearchParams(location.search).get("arme") || "").replace(/[^a-z_]/gi, "").slice(0, 16); // ?labo=coups&arme=katana : arme en main de Kaze (bibliotheque d'armes)
-        if (kind >= 22 && kind <= 30) s = String(new URLSearchParams(location.search).get(["jeu", "exag", "vitesse", "saut", "sauts", "chaine", "saisie", "galerie", "mouvement"][kind - 22]) || "").replace(/[^a-z0-9_.,]/gi, "").slice(0, 32); // ?labo=coups&jeu=JeuColosse&exag=1.5&vitesse=1.25&saut=1.5&sauts=1&chaine=16 : jeu d'ennemi et curseurs du labo
+        if (kind >= 22 && kind <= 33) s = String(new URLSearchParams(location.search).get(["jeu", "exag", "vitesse", "saut", "sauts", "chaine", "saisie", "galerie", "mouvement", "visee", "rythme", "cible"][kind - 22]) || "").replace(/[^a-z0-9_.,]/gi, "").slice(0, 32); // ?labo=coups&jeu=JeuColosse&exag=1.5&vitesse=1.25&saut=1.5&sauts=1&chaine=16 : jeu d'ennemi et curseurs du labo
         if (kind === 4) s = window.afhNfcCode || "";
         if (kind === 8) s = String(window.afhWake ? window.afhWake.st : 0); // chauffe du serveur : 1 en cours, 2 reveille, 3 echec
         if (kind === 7) { s = netFlags ? String(netFlags) : ""; netFlags = 0; }
