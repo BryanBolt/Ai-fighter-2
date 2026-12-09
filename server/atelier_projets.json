@@ -1,0 +1,23 @@
+[
+  {
+    "id": "coup-retourne",
+    "titre": "Un nouveau coup",
+    "texte": "Un coup de pied retourné sauté, pour tous les héros.",
+    "prix": 150,
+    "etat": "ouvert"
+  },
+  {
+    "id": "lieu-lagon",
+    "titre": "Un nouveau lieu",
+    "texte": "Un lagon calme au lever du jour, entre deux étages.",
+    "prix": 300,
+    "etat": "ouvert"
+  },
+  {
+    "id": "boss-supers",
+    "titre": "Un nouveau boss",
+    "texte": "Un boss qui charge et lâche ses propres techniques.",
+    "prix": 500,
+    "etat": "ouvert"
+  }
+]
