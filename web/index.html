@@ -1369,6 +1369,7 @@ miniquad_add_plugin({
     importObject.env.afh_install_refusals = function () { try { return window.afhInstall ? window.afhInstall.refus() : 0; } catch (e) { return 0; } };
     importObject.env.afh_install_refuse = function (n) { try { if (window.afhInstall) window.afhInstall.noterRefus(n); } catch (e) {} };
     // Labo des coups depuis l'appli installee (pas de barre d'adresse) : meme page avec ?labo=coups, le reste de l'adresse est garde.
+    importObject.env.afh_open_atelier = function () { try { location.assign("/atelier.html"); } catch (e) {} };
     importObject.env.afh_open_labo = function () { try { var u = new URL(location.href); u.searchParams.set("labo", "coups"); location.assign(u.toString()); } catch (e) {} };
     importObject.env.afh_install_prompt = function () { try { if (window.afhInstall) window.afhInstall.prompt(); } catch (e) {} };
     // Musiques a la demande (hors du wasm) : le jeu sonde afh_music_size (0 = en cours, -1 = echec, n = octets prets),

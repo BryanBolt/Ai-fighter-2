@@ -14,6 +14,7 @@ import { createVerdicts } from './verdicts.js';
 import { createPush } from './push.js';
 import { createReports, cleanReport } from './reports.js';
 import { createTelemetry } from './telemetry.js';
+import { createAtelier } from './atelier.js';
 import { createSignalements } from './signalements.js';
 import { createStockage } from './stockage.js';
 import { createDonnees } from './donnees.js';
@@ -73,7 +74,6 @@ export function createServer(opts = {}) {
   const root = opts.root ?? process.env.WEB_ROOT ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'web');
   const rooms = new Map(); // code -> salon
   const banned = new Map(); // code -> Set(ip)
-  const ideasRate = new Map();
   const maxRooms = opts.maxRooms ?? Number(process.env.MAX_ROOMS || 60);
   const autoHoldMs = opts.autoHoldMs ?? 10 * 60 * 1000; // place d'un joueur parti reservee pour son retour (le heros s'efface au prochain boss, cote clients)
   const bgGoneMs = opts.bgGoneMs ?? Number(process.env.BG_GONE_MS || 180000); // joueur absent (page masquee / IA a sa place) : au-dela, annonce « semble parti » (la place reste reprenable)
@@ -99,6 +99,7 @@ export function createServer(opts = {}) {
   const purgeTimer = setInterval(() => { try { stock.purge(); } catch { /* jamais fatal */ } }, 3600_000); purgeTimer.unref?.();
   const donnees = createDonnees(stock, { ...(opts.donnees || {}) }); // chiffres de partie, incidents, enregistrements, notes (POST /donnees ; lecture protegee par ADMIN_KEY)
   const signalements = createSignalements({ ...sigOpts, stock }); // signalements volontaires des joueurs (capture + note), lecture protegee par ADMIN_KEY // signalements volontaires des joueurs (capture + note), lecture protegee par ADMIN_KEY
+  const atelier = createAtelier(stock, { ...(opts.atelier || {}) }); // jauges, gouttes du jour et boite a idees (atelier.js)
   const errReports = createReports({ protocol: PROTOCOL_VERSION, ...(opts.reports || {}) }); // rapports d'erreurs anonymes (distinct de `reports` : signalements de joueurs)
 
   // Expulsion : par adresse, SAUF si un autre joueur present partage cette adresse (meme foyer, meme wifi, meme operateur mobile) : on bannit alors le jeton, sinon l'hote expulserait aussi ses voisins et lui-meme.
@@ -167,7 +168,7 @@ export function createServer(opts = {}) {
       res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' });
       res.end(JSON.stringify(peekRoom(code))); return;
     }
-    if (url.pathname === '/api/ideas' && req.method === 'POST') { handleIdea(req, res); return; }
+    if (atelier.handle(req, res, url, httpIp(req))) return;
     if (scores.handle(req, res, url, httpIp(req))) return;
     if (verdicts.handle(req, res, url, httpIp(req))) return;
     if (push.handle(req, res, url.pathname)) return;
@@ -248,26 +249,6 @@ export function createServer(opts = {}) {
     rs.on('error', () => { res.destroy(); });
     res.on('close', () => rs.destroy());
     rs.pipe(res);
-  }
-
-  function handleIdea(req, res) {
-    const ip = req.socket.remoteAddress || '?';
-    const now = Date.now();
-    if (now - (ideasRate.get(ip) || 0) < 10000) { res.writeHead(429); res.end('trop vite'); return; }
-    ideasRate.set(ip, now);
-    let body = '';
-    req.on('data', (d) => { body += d; if (body.length > 4000) req.destroy(); });
-    req.on('end', () => {
-      let text = '';
-      try { text = String(JSON.parse(body).text || '').slice(0, 1500); } catch { /* ignore */ }
-      if (!text.trim()) { res.writeHead(400); res.end('vide'); return; }
-      const line = JSON.stringify({ at: new Date().toISOString(), text }) + '\n';
-      try { fs.appendFileSync(process.env.IDEAS_FILE || 'ideas.jsonl', line); } catch { /* disque en lecture seule */ }
-      if (process.env.IDEAS_WEBHOOK) {
-        fetch(process.env.IDEAS_WEBHOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ content: 'Idee InkRise : ' + text }) }).catch(() => {});
-      }
-      res.writeHead(200, { 'content-type': 'text/plain' }); res.end('merci');
-    });
   }
 
   // ---------------------------------------------------------------- Salons
@@ -1568,7 +1549,6 @@ export function createServer(opts = {}) {
     }
     const now = Date.now();
     for (const [ip, at] of joinRate) if (now - at > 60000) joinRate.delete(ip);
-    for (const [ip, at] of ideasRate) if (now - at > 600000) ideasRate.delete(ip);
   }, opts.beatMs ?? 20000);
   beat.unref?.();
 

@@ -1,6 +1,6 @@
 # Déploiement Render (plan gratuit) : un seul service qui sert le jeu web ET le relais en ligne.
-# Attention : le disque du plan gratuit est éphémère (les idées proposées ne survivent pas à un redémarrage ;
-# utiliser IDEAS_WEBHOOK pour les recevoir ailleurs). Le service s'endort après 15 min sans visite.
+# Attention : le disque du plan gratuit est éphémère (sans DATABASE_URL, les idées et les gouttes de l'Atelier ne
+# survivent pas à un redémarrage ; IDEAS_WEBHOOK envoie aussi les idées ailleurs). Le service s'endort après 15 min sans visite.
 services:
   - type: web
     name: ai-fighter-2-test

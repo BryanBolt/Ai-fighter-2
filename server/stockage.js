@@ -15,12 +15,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const MB = 1024 * 1024;
-// Plafonds par defaut (octets) : somme 270 Mo < 300 Mo. `keep` = enregistrements gardes en memoire ET conserves au plus.
+// Plafonds par defaut (octets) : somme 295 Mo < 300 Mo. `keep` = enregistrements gardes en memoire ET conserves au plus.
 export const DEFAULTS = {
   signalements: { keep: 60, maxFiles: 200, maxBytes: 40 * MB, maxAgeMs: 90 * 86400e3 },
   partie: { keep: 30000, maxFiles: 30000, maxBytes: 60 * MB, maxAgeMs: 180 * 86400e3 },
   incident: { keep: 10000, maxFiles: 10000, maxBytes: 20 * MB, maxAgeMs: 90 * 86400e3 },
   note: { keep: 10000, maxFiles: 10000, maxBytes: 5 * MB, maxAgeMs: 180 * 86400e3 },
+  vote: { keep: 500000, maxFiles: 500000, maxBytes: 20 * MB, maxAgeMs: 3650 * 86400e3 }, // gouttes de l'Atelier : jamais purgees par l'age
+  idee: { keep: 5000, maxFiles: 5000, maxBytes: 5 * MB, maxAgeMs: 365 * 86400e3 },
   rec: { keep: 40, maxFiles: 40, maxBytes: 120 * MB, maxAgeMs: 30 * 86400e3 },
 };
 export const TOTAL_MAX_BYTES = 300 * MB;
