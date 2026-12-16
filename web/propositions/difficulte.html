@@ -39,19 +39,19 @@ pre,textarea,input,select{max-width:100%}
 <h3>1. Quatre niveaux nommes (effets mesures)</h3>
 <table>
 <tr><th>Niveau</th><th>Dégâts ennemis</th><th>PV ennemis</th><th>Attaquants a la fois</th><th>Reflexe de garde</th><th>Patience avant d'attaquer</th></tr>
-<tr><td>Detente</td><td>x0,7</td><td>x0,85</td><td>1</td><td>+2 images</td><td>5 s</td></tr>
+<tr><td>Détente</td><td>x0,7</td><td>x0,85</td><td>1</td><td>+2 images</td><td>5 s</td></tr>
 <tr><td>Normal</td><td>x1,0</td><td>x1,0</td><td>2</td><td>0</td><td>3,5 s</td></tr>
 <tr><td>Défi</td><td>x1,3</td><td>x1,15</td><td>3</td><td>-1</td><td>2,5 s</td></tr>
 <tr><td>Brutal</td><td>x1,6</td><td>x1,3</td><td>3 (plafond)</td><td>-2</td><td>1,8 s</td></tr>
 </table>
-<p class="why">Mesure (Kaze, 4 lieux, spam léger, PV effectifs x3 : modèle de joueur moyen) : PV restants en fin de combat 92 % en Detente, 78 % en Normal, 24 % en Défi, 25 % en Brutal. Le plafond de 3 attaquants a la fois est respecte a tous les niveaux (maximum mesure : 2 attaquants en melee).</p>
-<div class="bar"><b>Detente</b><i style="width:276px"></i><span>92 % de PV restants</span></div>
+<p class="why">Mesure (Kaze, 4 lieux, spam léger, PV effectifs x3 : modèle de joueur moyen) : PV restants en fin de combat 92 % en Détente, 78 % en Normal, 24 % en Défi, 25 % en Brutal. Le plafond de 3 attaquants a la fois est respecte a tous les niveaux (maximum mesure : 2 attaquants en melee).</p>
+<div class="bar"><b>Détente</b><i style="width:276px"></i><span>92 % de PV restants</span></div>
 <div class="bar"><b>Normal</b><i style="width:234px"></i><span>78 %</span></div>
 <div class="bar"><b>Défi</b><i class="a" style="width:72px"></i><span>24 %</span></div>
 <div class="bar"><b>Brutal</b><i class="a" style="width:75px"></i><span>25 %</span></div>
 
 <h3>2. Difficulte dynamique, discrete et optionnelle</h3>
-<p class="lead">Un cran de -3 a +3, jamais affiche comme une punition. <b>Trois échecs</b> : un cran plus doux (dégâts -8 %, coups annonces 3 images plus longtemps, 10 % de soins en plus ; a -2 un attaquant de moins). <b>Trois victoires nettes</b> (plus de 60 % de PV) : un cran de plus (+8 % de dégâts, 8 % d'élites a PV x1,5 par cran). Deux victoires suffisent pour remonter quand on etait aide. Plancher : -25 % de dégâts, jamais plus de 12 images de telegraphe en plus. Coop 1 a 8 : l'adaptation est celle de l'ÉQUIPE, calculee depuis l'état du monde et des PV moyens (identique chez tous, test de determinisme 1 a 8 joueurs). Desactivable (ligne Adaptation).</p>
+<p class="lead">Un cran de -3 a +3, jamais affiche comme une punition. <b>Trois échecs</b> : un cran plus doux (dégâts -8 %, coups annonces 3 images plus longtemps, 10 % de soins en plus ; a -2 un attaquant de moins). <b>Trois victoires nettes</b> (plus de 60 % de PV) : un cran de plus (+8 % de dégâts, 8 % d'élites a PV x1,5 par cran). Deux victoires suffisent pour remonter quand on était aide. Plancher : -25 % de dégâts, jamais plus de 12 images de telegraphe en plus. Coop 1 a 8 : l'adaptation est celle de l'ÉQUIPE, calculee depuis l'état du monde et des PV moyens (identique chez tous, test de déterminisme 1 a 8 joueurs). Desactivable (ligne Adaptation).</p>
 <table>
 <tr><th>Cran</th><th>Victoires</th><th>Touches subies</th><th>PV restants</th></tr>
 <tr><td>-3</td><td>3/4</td><td>213</td><td>64 %</td></tr>
@@ -62,7 +62,7 @@ pre,textarea,input,select{max-width:100%}
 <tr><td>+2</td><td>2/4</td><td>220</td><td>51 %</td></tr>
 <tr><td>+3</td><td>2/4</td><td>199</td><td>48 %</td></tr>
 </table>
-<p class="why">Lecture : l'aide fait passer le joueur moyen de 2 a 3 victoires sur 4 ; la domination durcit nettement (PV restants de 78 % a 36-51 %). Petit echantillon (4 lieux) : tendance, pas une courbe lisse.</p>
+<p class="why">Lecture : l'aide fait passer le joueur moyen de 2 a 3 victoires sur 4 ; la domination durcit nettement (PV restants de 78 % a 36-51 %). Petit échantillon (4 lieux) : tendance, pas une courbe lisse.</p>
 
 <h3>3. Assistances</h3>
 <ul class="lead"><li><b>Aide parade / esquive</b> par palier : fenêtre de parade 8, 10, 12 puis 14 images ; esquive parfaite jusqu'a 9 images plus tot (test : une garde levee depuis 9 images pare au palier 1, 13 images au palier 3).</li>

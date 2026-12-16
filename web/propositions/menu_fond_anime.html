@@ -30,7 +30,7 @@ pre{white-space:pre-wrap}
 <body>
 <main>
 <h1>Le menu du titre sur la ville animee</h1>
-<p class="sub">Avant : l'animation n'occupait qu'un bandeau de 270 px en portrait, le reste etait une grande carte creme. Après : la ville sous la pluie remplit tout l'écran, le héros en garde se tient juste au-dessus du menu, et le menu est fait de plaques translucides posees dans la zone du pouce (bas en portrait, colonne de droite en paysage). Mêmes boutons, mêmes actions, mêmes cibles tactiles.</p>
+<p class="sub">Avant : l'animation n'occupait qu'un bandeau de 270 px en portrait, le reste était une grande carte crème. Après : la ville sous la pluie remplit tout l'écran, le héros en garde se tient juste au-dessus du menu, et le menu est fait de plaques translucides posees dans la zone du pouce (bas en portrait, colonne de droite en paysage). Mêmes boutons, mêmes actions, mêmes cibles tactiles.</p>
 
 <h2>Avant (bandeau + grande carte)</h2>
 <div class="row">
@@ -39,8 +39,8 @@ pre{white-space:pre-wrap}
 <figure class="t"><img src="menu_fond_anime/avant/tablette.webp" alt="Titre avant, tablette 1024x768"><figcaption>Tablette 1024x768</figcaption></figure>
 </div>
 
-<h2>Variante A : plaques creme <span class="tag">retenue</span></h2>
-<p>Chaque bouton est une plaque Papier a 90 % d'opacite (texte encre, contraste superieur a 12:1), bords arrondis, ombre portee, aplats sans flou. Le curseur clavier / manette = plaque pleine cerclee d'accent. Le plus proche de la charte actuelle.</p>
+<h2>Variante A : plaques crème <span class="tag">retenue</span></h2>
+<p>Chaque bouton est une plaque Papier a 90 % d'opacite (texte encre, contraste supérieur a 12:1), bords arrondis, ombre portee, aplats sans flou. Le curseur clavier / manette = plaque pleine cerclee d'accent. Le plus proche de la charte actuelle.</p>
 <div class="row">
 <figure class="p pick"><img src="menu_fond_anime/apres_a/portrait.webp" alt="Variante A portrait"><figcaption>Portrait</figcaption></figure>
 <figure class="p pick"><img src="menu_fond_anime/apres_a/portrait_menu.webp" alt="Variante A sous-menu"><figcaption>Sous-menu (curseur)</figcaption></figure>
@@ -49,7 +49,7 @@ pre{white-space:pre-wrap}
 </div>
 
 <h2>Variante B : verre sombre</h2>
-<p>Plaques d'encre a 78 % avec texte creme : l'animation reste plus presente (la ville se devine derrière chaque bouton), ambiance plus nocturne. Moins proche du papier creme de la charte.</p>
+<p>Plaques d'encre a 78 % avec texte crème : l'animation reste plus presente (la ville se devine derrière chaque bouton), ambiance plus nocturne. Moins proche du papier crème de la charte.</p>
 <div class="row">
 <figure class="p"><img src="menu_fond_anime/apres_b/portrait.webp" alt="Variante B portrait"><figcaption>Portrait</figcaption></figure>
 <figure class="l"><img src="menu_fond_anime/apres_b/paysage.webp" alt="Variante B paysage"><figcaption>Paysage 844x390</figcaption></figure>
@@ -57,7 +57,7 @@ pre{white-space:pre-wrap}
 </div>
 
 <h2>Variante C : une seule carte translucide</h2>
-<p>Un seul panneau creme a 86 % derrière tout le menu (boutons a l'ancienne, teintes d'encre), la ville visible autour. Plus calme, mais l'animation est plus masquee que dans A et B.</p>
+<p>Un seul panneau crème a 86 % derrière tout le menu (boutons a l'ancienne, teintes d'encre), la ville visible autour. Plus calme, mais l'animation est plus masquee que dans A et B.</p>
 <div class="row">
 <figure class="p"><img src="menu_fond_anime/apres_c/portrait.webp" alt="Variante C portrait"><figcaption>Portrait</figcaption></figure>
 <figure class="l"><img src="menu_fond_anime/apres_c/paysage.webp" alt="Variante C paysage"><figcaption>Paysage 844x390</figcaption></figure>
@@ -72,14 +72,14 @@ pre{white-space:pre-wrap}
 
 <h2>Ce que ca garantit</h2>
 <ul>
-<li>Texte : encre sur creme a 90 % (ou creme sur encre a 78 %), jamais sur la ville nue ; les petites lignes (stats, legendes) ont leur pastille.</li>
+<li>Texte : encre sur crème a 90 % (ou crème sur encre a 78 %), jamais sur la ville nue ; les petites lignes (stats, legendes) ont leur pastille.</li>
 <li>Budget : décor + menu = aplats et triangles, aucune allocation par image, aucun flou ni shader. Réglage Effets « Minimaux » : décor immobile.</li>
 <li>Responsive : portrait (menu en bas, le héros se glisse au-dessus), paysage et tablette (menu en colonne a droite, logo et héros a gauche), sous-menus sur le même principe.</li>
 <li>Hierarchie, actions, ordre clavier / manette et cibles tactiles inchanges.</li>
 </ul>
 
 <h2>Votre choix</h2>
-<p>Quelle variante garder ? A est en place par defaut.</p>
+<p>Quelle variante garder ? A est en place par défaut.</p>
 <p><button onclick="r('Garder A')">Garder A</button> <button class="alt" onclick="r('Prendre B')">Prendre B</button> <button class="alt" onclick="r('Prendre C')">Prendre C</button> <button class="alt" onclick="r('A refaire')">À refaire</button></p>
 <textarea id="c" placeholder="Commentaire"></textarea>
 <pre id="o"></pre>

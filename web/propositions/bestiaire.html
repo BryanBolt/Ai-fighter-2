@@ -37,12 +37,12 @@ pre,textarea,input,select{max-width:100%}
 <p>13 nouveaux ennemis a ROLE, 16 mini-boss aux comportements distincts (15 gestes differents), des compositions de vagues a synergie et des reactions d'équipe. Tout est en aplats sans contour noir, sur le rig du jeu ; les GIF sont ceux du vrai moteur (héros pilote par l'IA). Tu choisis : Valider / À refaire / commentaire.</p>
 <h2>1. AUDIT DE L'EXISTANT</h2><table><tr><th>Point</th><th>Constat</th></tr>
 <tr><td><b>Roster d&#x27;origine</b></td><td>Six corps (voyou, boxeur, kickboxeur, lutteur, karateka, archer) + ninja, plus quatre boss. Les terrains les rhabillent (nom, teinte, pièces d&#x27;équipement) : le lieu se lit, le ROLE non. Deux ennemis de lieux differents jouent pareil.</td></tr>
-<tr><td><b>Roles manquants</b></td><td>Aucun soigneur, invocateur, charge, esquiveur, piegeur, kamikaze, porteur de drapeau ni tireur verrouille. Seuls existent : tapeur, tireur, lutteur (tank par defaut), rapide.</td></tr>
+<tr><td><b>Roles manquants</b></td><td>Aucun soigneur, invocateur, charge, esquiveur, piegeur, kamikaze, porteur de drapeau ni tireur verrouille. Seuls existent : tapeur, tireur, lutteur (tank par défaut), rapide.</td></tr>
 <tr><td><b>Telegraphes</b></td><td>Un seul langage : le départ du coup. Aucun geste annonce au sol (anneau, ligne, jauge) ; seuls les boss ont des fenêtres de punition.</td></tr>
 <tr><td><b>Contres</b></td><td>Peu de contre evident : on tape le plus proche. Les armes ramassees servent a tout, pas a répondre a un ennemi précis.</td></tr>
 <tr><td><b>Compositions</b></td><td>Les vagues sont des listes fixes par terrain, sans synergie (le tireur et le lutteur ne s&#x27;aident pas). Aucune reaction collective hors tir ami.</td></tr>
-<tr><td><b>Mini-boss</b></td><td>Un reskin plus gros (PV x2,4) : mêmes gestes que l&#x27;ennemi de base. Une seule mecanique pour 16 terrains.</td></tr>
-<tr><td><b>Coherence lieux</b></td><td>Bonne pour le décor et l&#x27;équipement (stagiaire, cadre, garde du Sénat, adepte). Le bestiaire ajoute des variantes par famille de lieu : rue, bureau, dojo, secte / jardin, robots.</td></tr>
+<tr><td><b>Mini-boss</b></td><td>Un reskin plus gros (PV x2,4) : mêmes gestes que l&#x27;ennemi de base. Une seule mécanique pour 16 terrains.</td></tr>
+<tr><td><b>Cohérence lieux</b></td><td>Bonne pour le décor et l&#x27;équipement (stagiaire, cadre, garde du Sénat, adepte). Le bestiaire ajoute des variantes par famille de lieu : rue, bureau, dojo, secte / jardin, robots.</td></tr>
 </table>
 <h2>2. LES 13 NOUVEAUX ENNEMIS</h2><p>Chacun a un role distinct, une pastille de role lisible (lettre sur disque plat), un geste annonce et un contre evident. Les armes restent au sol : aucun n'a d'arme native.</p><div class='grid'>
 <div class="card"><div class="pix" style="color:var(--acc)">1. HARCELEUR <span class="badge" style="background:rgb(240, 180, 60)">H</span></div>
@@ -56,7 +56,7 @@ pre,textarea,input,select{max-width:100%}
 <p><b>Ce qu'il fait.</b> Lance des projectiles en cloche, de loin.<br><b>Le contre.</b> Avance en zigzag ; il panique au contact.</p><div class="cap">Noms par lieu : Rue : Lanceur de bouteilles / Bureau : Lanceur d&#x27;agrafeuses / Dojo : Lanceur de galets / Secte / jardin : Lanceur de pots de fleurs / Robots : Canon a boulons</div><div class="vb" data-sec="Ennemi Lanceur"></div></div>
 <div class="card"><div class="pix" style="color:var(--acc)">4. INFIRMIER <span class="badge" style="background:rgb(90, 200, 130)">+</span></div>
 <img src="bestiaire/role_3.webp" alt="Infirmier" loading="lazy"><div class="cap">Terrain de la capture : Séminaire. PV 42, vitesse 2.7.</div>
-<p><b>Ce qu'il fait.</b> Soigne un camarade blesse (anneau vert).<br><b>Le contre.</b> Interromps-le d&#x27;un coup : le soin est annule. Cible-le en premier.</p><div class="cap">Noms par lieu : Rue : Ambulancier du coin / Bureau : Medecin du travail / Dojo : Herboriste du dojo / Secte / jardin : Guerisseur en synergie / Robots : Robot de maintenance</div><div class="vb" data-sec="Ennemi Infirmier"></div></div>
+<p><b>Ce qu'il fait.</b> Soigne un camarade blesse (anneau vert).<br><b>Le contre.</b> Interromps-le d&#x27;un coup : le soin est annule. Cible-le en premier.</p><div class="cap">Noms par lieu : Rue : Ambulancier du coin / Bureau : Médecin du travail / Dojo : Herboriste du dojo / Secte / jardin : Guerisseur en synergie / Robots : Robot de maintenance</div><div class="vb" data-sec="Ennemi Infirmier"></div></div>
 <div class="card"><div class="pix" style="color:var(--acc)">5. RECRUTEUR <span class="badge" style="background:rgb(170, 100, 220)">R</span></div>
 <img src="bestiaire/role_4.webp" alt="Recruteur" loading="lazy"><div class="cap">Terrain de la capture : Open space. PV 60, vitesse 2.4.</div>
 <p><b>Ce qu'il fait.</b> Leve les bras et appelle des recrues (plafonnees).<br><b>Le contre.</b> Abats-le : ses recrues disparaissent avec lui.</p><div class="cap">Noms par lieu : Rue : Rabatteur de la rue / Bureau : Chasseur de têtes / Dojo : Maître d&#x27;apprentis / Secte / jardin : Recruteur de l&#x27;Éveil / Robots : Usine a stagiaires</div><div class="vb" data-sec="Ennemi Recruteur"></div></div>
@@ -65,14 +65,14 @@ pre,textarea,input,select{max-width:100%}
 <p><b>Ce qu'il fait.</b> Racle le sol, puis charge en ligne droite.<br><b>Le contre.</b> Pas de cote en profondeur ; s&#x27;il rate, il s&#x27;assomme : punis.</p><div class="cap">Noms par lieu : Rue : Docker en colère / Bureau : Cadre en retard / Dojo : Sumotori / Secte / jardin : Bûcheron de l&#x27;Éveil / Robots : Chariot fou</div><div class="vb" data-sec="Ennemi Taureau"></div></div>
 <div class="card"><div class="pix" style="color:var(--acc)">7. MIME <span class="badge" style="background:rgb(200, 200, 215)">M</span></div>
 <img src="bestiaire/role_6.webp" alt="Mime" loading="lazy"><div class="cap">Terrain de la capture : Salle des serveurs. PV 48, vitesse 3.1.</div>
-<p><b>Ce qu'il fait.</b> Esquive le premier coup qu&#x27;il voit venir.<br><b>Le contre.</b> Feinte puis frappe sa recuperation, ou saisis-le.</p><div class="cap">Noms par lieu : Rue : Mime des quais / Bureau : Imitateur du comite / Dojo : Ombre du dojo / Secte / jardin : Esprit de la brume / Robots : Hologramme</div><div class="vb" data-sec="Ennemi Mime"></div></div>
+<p><b>Ce qu'il fait.</b> Esquive le premier coup qu&#x27;il voit venir.<br><b>Le contre.</b> Feinte puis frappe sa récupération, ou saisis-le.</p><div class="cap">Noms par lieu : Rue : Mime des quais / Bureau : Imitateur du comite / Dojo : Ombre du dojo / Secte / jardin : Esprit de la brume / Robots : Hologramme</div><div class="vb" data-sec="Ennemi Mime"></div></div>
 <div class="card"><div class="pix" style="color:var(--acc)">8. POSEUR <span class="badge" style="background:rgb(150, 120, 80)">P</span></div>
 <img src="bestiaire/role_7.webp" alt="Poseur" loading="lazy"><div class="cap">Terrain de la capture : Toit-jardin. PV 52, vitesse 2.6.</div>
 <p><b>Ce qu'il fait.</b> Pose des filets et des pointes devant lui.<br><b>Le contre.</b> Regarde le sol ; roule ou saute par-dessus.</p><div class="cap">Noms par lieu : Rue : Poseur de pièges de ruelle / Bureau : Saboteur de cables / Dojo : Piegeur du clan / Secte / jardin : Braconnier du jardin / Robots : Tourelle-piège</div><div class="vb" data-sec="Ennemi Poseur"></div></div>
-<div class="card"><div class="pix" style="color:var(--acc)">9. PETARDIER <span class="badge" style="background:rgb(255, 120, 40)">!</span></div>
+<div class="card"><div class="pix" style="color:var(--acc)">9. PÉTARDIER <span class="badge" style="background:rgb(255, 120, 40)">!</span></div>
 <img src="bestiaire/role_8.webp" alt="Petardier" loading="lazy"><div class="cap">Terrain de la capture : Open space. PV 24, vitesse 3.2.</div>
-<p><b>Ce qu'il fait.</b> Fonce, la meche brule 1,2 s puis il explose.<br><b>Le contre.</b> Tue-le de loin, ou saisis-le et jette-le dans le groupe.</p><div class="cap">Noms par lieu : Rue : Petardier du quartier / Bureau : Stagiaire a la rame d&#x27;imprimante / Dojo : Apprenti artificier / Secte / jardin : Fan de feux d&#x27;artifice / Robots : Robot kamikaze</div><div class="vb" data-sec="Ennemi Petardier"></div></div>
-<div class="card"><div class="pix" style="color:var(--acc)">10. ETENDARD <span class="badge" style="background:rgb(230, 190, 60)">E</span></div>
+<p><b>Ce qu'il fait.</b> Fonce, la meche brule 1,2 s puis il explose.<br><b>Le contre.</b> Tue-le de loin, ou saisis-le et jette-le dans le groupe.</p><div class="cap">Noms par lieu : Rue : Pétardier du quartier / Bureau : Stagiaire a la rame d&#x27;imprimante / Dojo : Apprenti artificier / Secte / jardin : Fan de feux d&#x27;artifice / Robots : Robot kamikaze</div><div class="vb" data-sec="Ennemi Petardier"></div></div>
+<div class="card"><div class="pix" style="color:var(--acc)">10. ÉTENDARD <span class="badge" style="background:rgb(230, 190, 60)">E</span></div>
 <img src="bestiaire/role_9.webp" alt="Etendard" loading="lazy"><div class="cap">Terrain de la capture : Parc. PV 62, vitesse 2.3.</div>
 <p><b>Ce qu'il fait.</b> Son drapeau renforce les camarades proches.<br><b>Le contre.</b> Abats-le : les bonus tombent aussitot.</p><div class="cap">Noms par lieu : Rue : Chef de bande / Bureau : Chef de service / Dojo : Porte-banniere / Secte / jardin : Prophete a fanion / Robots : Balise de ralliement</div><div class="vb" data-sec="Ennemi Etendard"></div></div>
 <div class="card"><div class="pix" style="color:var(--acc)">11. CASCADEUR <span class="badge" style="background:rgb(80, 200, 220)">C</span></div>
@@ -85,7 +85,7 @@ pre,textarea,input,select{max-width:100%}
 <img src="bestiaire/role_12.webp" alt="Cogneur" loading="lazy"><div class="cap">Terrain de la capture : Temple. PV 110, vitesse 2.1.</div>
 <p><b>Ce qu'il fait.</b> Cogne fort ; rugit puis s&#x27;enrage a mi-vie.<br><b>Le contre.</b> Frappe-le pendant le rugissement ; garde-toi après.</p><div class="cap">Noms par lieu : Rue : Cogneur de comptoir / Bureau : Directeur des achats / Dojo : Moine guerrier / Secte / jardin : Fanatique / Robots : Robot de demolition</div><div class="vb" data-sec="Ennemi Cogneur"></div></div>
 </div>
-<h2>3. PLANCHE DE VARIANTES : 4 ENNEMIS PHARES x 4 DESIGNS</h2><p>Gardien, Infirmier, Taureau, Embusque : 16 designs en aplats (couleur, carrure, pièces). Le premier de chaque ligne est celui integre par defaut ; dis lequel garder.</p>
+<h2>3. PLANCHE DE VARIANTES : 4 ENNEMIS PHARES x 4 DESIGNS</h2><p>Gardien, Infirmier, Taureau, Embusque : 16 designs en aplats (couleur, carrure, pièces). Le premier de chaque ligne est celui integre par défaut ; dis lequel garder.</p>
 <div class='card'><div class='pix' style='color:var(--acc)'>GARDIEN</div><img src="bestiaire/var_0.png" alt="Gardien" loading="lazy"><div class='grid'>
 <div><b>1. Rempart (jeu)</b><div class="vb" data-sec="Variante 1 - Gardien - Rempart (jeu)"></div></div>
 <div><b>2. Pavois géant</b><div class="vb" data-sec="Variante 2 - Gardien - Pavois geant"></div></div>
@@ -96,7 +96,7 @@ pre,textarea,input,select{max-width:100%}
 <div><b>5. Croix verte (jeu)</b><div class="vb" data-sec="Variante 5 - Infirmier - Croix verte (jeu)"></div></div>
 <div><b>6. Blouse blanche</b><div class="vb" data-sec="Variante 6 - Infirmier - Blouse blanche"></div></div>
 <div><b>7. Herboriste</b><div class="vb" data-sec="Variante 7 - Infirmier - Herboriste"></div></div>
-<div><b>8. Medecin de nuit</b><div class="vb" data-sec="Variante 8 - Infirmier - Medecin de nuit"></div></div>
+<div><b>8. Médecin de nuit</b><div class="vb" data-sec="Variante 8 - Infirmier - Medecin de nuit"></div></div>
 </div></div>
 <div class='card'><div class='pix' style='color:var(--acc)'>TAUREAU</div><img src="bestiaire/var_2.png" alt="Taureau" loading="lazy"><div class='grid'>
 <div><b>9. Taureau (jeu)</b><div class="vb" data-sec="Variante 9 - Taureau - Taureau (jeu)"></div></div>
@@ -108,7 +108,7 @@ pre,textarea,input,select{max-width:100%}
 <div><b>13. Embusque (jeu)</b><div class="vb" data-sec="Variante 13 - Embusque - Embusque (jeu)"></div></div>
 <div><b>14. Ombre</b><div class="vb" data-sec="Variante 14 - Embusque - Ombre"></div></div>
 <div><b>15. Chasseur</b><div class="vb" data-sec="Variante 15 - Embusque - Chasseur"></div></div>
-<div><b>16. Fantome pale</b><div class="vb" data-sec="Variante 16 - Embusque - Fantome pale"></div></div>
+<div><b>16. Fantôme pale</b><div class="vb" data-sec="Variante 16 - Embusque - Fantome pale"></div></div>
 </div></div>
 <h2>4. MINI-BOSS : 16 COMPORTEMENTS</h2><p>Plus des reskins : chaque mini-boss a son geste (annonce, contre). Huit sont montres, la table donne les seize.</p><div class='grid'>
 <div class='card'><div class='pix' style='color:var(--acc)'>GROS DEDE, ROI DE LA RUELLE</div><img src="bestiaire/mini_0.webp" alt="Gros Dede, roi de la ruelle" loading="lazy"><div class='cap'>Charge en ligne droite, s&#x27;assomme s&#x27;il rate.</div><div class="vb" data-sec="Mini-boss Gros Dede, roi de la ruelle"></div></div>
@@ -125,7 +125,7 @@ pre,textarea,input,select{max-width:100%}
 <tr><td>3</td><td>Sysadmin en pleine crise</td><td>Fenêtres pop-up : appelle des recrues.</td></tr>
 <tr><td>4</td><td>Gardien du niveau -3</td><td>Garde de fer, bornee dans le temps.</td></tr>
 <tr><td>5</td><td>Manager de proximite</td><td>Se teleporte dans le dos (marque annoncee).</td></tr>
-<tr><td>6</td><td>Coach certifie Platine</td><td>Se regenere s&#x27;il n&#x27;est pas touche pendant 3 s.</td></tr>
+<tr><td>6</td><td>Coach certifie Platine</td><td>Se régénère s&#x27;il n&#x27;est pas touche pendant 3 s.</td></tr>
 <tr><td>7</td><td>Secretaire de direction</td><td>Bond ecrasant sur l&#x27;ombre marquee.</td></tr>
 <tr><td>8</td><td>Veilleur des antennes</td><td>Foudres au sol : deux marques a quitter.</td></tr>
 <tr><td>9</td><td>Huissier en chef</td><td>Rugit, puis s&#x27;enrage a mi-vie.</td></tr>
@@ -139,27 +139,27 @@ pre,textarea,input,select{max-width:100%}
 </table>
 <h2>5. COMPOSITIONS DE VAGUES</h2><p>Remplacent les sbires les plus faibles d'étages non-boss (jamais l'étage d'entree, jamais l'étage de boss, au moins un ennemi d'origine reste). Règles d'equite : au plus un tireur verrouille, un recruteur, un infirmier ; deux petardiers ; deux ennemis penibles en tout. Paliers selon le terrain.</p><table><tr><th>Composition</th><th>Des le terrain</th><th>Roles</th><th>Pourquoi</th></tr>
 <tr><td><b>Duo de harcelement</b></td><td>2</td><td>Harceleur + Harceleur</td><td>Deux vitesses : on apprend a garder au lieu de poursuivre.</td></tr>
-<tr><td><b>Meche courte</b></td><td>2</td><td>Petardier + Harceleur</td><td>Le petardier se tue de loin ; le harceleur occupe la garde.</td></tr>
+<tr><td><b>Meche courte</b></td><td>2</td><td>Pétardier + Harceleur</td><td>Le pétardier se tue de loin ; le harceleur occupe la garde.</td></tr>
 <tr><td><b>Mur et lanceur</b></td><td>3</td><td>Gardien + Lanceur</td><td>Le mur avance, le lanceur tire derrière : il faut contourner.</td></tr>
 <tr><td><b>Piège a clous</b></td><td>4</td><td>Poseur + Harceleur</td><td>Le sol devient dangereux ; on se bat sans reculer.</td></tr>
-<tr><td><b>Taureau et son chef</b></td><td>4</td><td>Taureau + Etendard</td><td>La charge frappe plus fort sous le drapeau : abats le chef.</td></tr>
+<tr><td><b>Taureau et son chef</b></td><td>4</td><td>Taureau + Étendard</td><td>La charge frappe plus fort sous le drapeau : abats le chef.</td></tr>
 <tr><td><b>Infirmerie</b></td><td>5</td><td>Gardien + Infirmier + Lanceur</td><td>Tank + soigneur + lanceur : l&#x27;infirmier d&#x27;abord, le mur ensuite.</td></tr>
 <tr><td><b>Recrutement</b></td><td>5</td><td>Recruteur + Gardien</td><td>Le recruteur appelle ; le gardien le protège : cap sur le recruteur.</td></tr>
 <tr><td><b>Mimes et tireur</b></td><td>6</td><td>Mime + Embusque</td><td>Esquive et visee : bouger en profondeur, feinter.</td></tr>
 <tr><td><b>Acrobates</b></td><td>6</td><td>Cascadeur + Cogneur</td><td>Le bond et la masse : deux timings differents.</td></tr>
 <tr><td><b>Cogneur et sa meute</b></td><td>8</td><td>Cogneur + Harceleur + Recruteur</td><td>La perte d&#x27;un camarade enrage le cogneur : ordre d&#x27;elimination.</td></tr>
-<tr><td><b>Équipe de choc</b></td><td>9</td><td>Etendard + Gardien + Infirmier + Embusque</td><td>Les quatre appuis ensemble : lecture de priorites.</td></tr>
+<tr><td><b>Équipe de choc</b></td><td>9</td><td>Étendard + Gardien + Infirmier + Embusque</td><td>Les quatre appuis ensemble : lecture de priorites.</td></tr>
 <tr><td><b>Escouade de bureau</b></td><td>7</td><td>Taureau + Lanceur + Infirmier</td><td>Charge, tir et soin : trois réponses differentes.</td></tr>
 </table>
 <h2>6. REACTIONS COLLECTIVES</h2><table><tr><th>Reaction</th><th>Règle</th></tr>
 <tr><td><b>Peur</b></td><td>Un ennemi a moins de 50 % de PV qui voit tomber un camarade recule 1,2 s (deux fois au plus).</td></tr>
 <tr><td><b>Panique / fuite si seul</b></td><td>Le dernier sbire sous 40 % de PV fuit une fois, 2,5 s, jamais s&#x27;il est acculé dans un coin.</td></tr>
-<tr><td><b>Rage</b></td><td>Le cogneur rugit (45 images, vulnerable) quand un camarade tombe ou a mi-vie : +30 % dégâts, +25 % vitesse.</td></tr>
+<tr><td><b>Rage</b></td><td>Le cogneur rugit (45 images, vulnérable) quand un camarade tombe ou a mi-vie : +30 % dégâts, +25 % vitesse.</td></tr>
 <tr><td><b>Esprit d&#x27;équipe</b></td><td>Gardien qui couvre lanceur et infirmier, infirmier qui soigne (3 fois), drapeau +25 % dégâts, recruteur.</td></tr>
 <tr><td><b>Releve</b></td><td>Un ennemi inoccupe tend la main a un ami a terre : il se releve plus vite (une fois par ennemi).</td></tr>
 <tr><td><b>Contrat rompu</b></td><td>Les recrues disparaissent des que leur recruteur tombe.</td></tr>
 </table>
-<h2>7. EN LIGNE ET DETERMINISME</h2><p>Tout passe par la simulation (aucune horloge, aucun hasard hors graine du monde), l'état de role est dans l'empreinte (hash) : deux clients voient la même chose. De 1 a 8 joueurs : les plafonds de recrues et de soins montent avec le nombre de héros vivants, les PV suivent <code>scale_enemies</code>. Tests en lot : toutes les compositions (solo et 4 joueurs), 13 terrains x 4 graines, 16 mini-boss, toutes sans impasse.</p>
+<h2>7. EN LIGNE ET DÉTERMINISME</h2><p>Tout passe par la simulation (aucune horloge, aucun hasard hors graine du monde), l'état de role est dans l'empreinte (hash) : deux clients voient la même chose. De 1 a 8 joueurs : les plafonds de recrues et de soins montent avec le nombre de héros vivants, les PV suivent <code>scale_enemies</code>. Tests en lot : toutes les compositions (solo et 4 joueurs), 13 terrains x 4 graines, 16 mini-boss, toutes sans impasse.</p>
 <h2>VOTRE RETOUR</h2><textarea id="gen" rows="3" placeholder="Commentaire general"></textarea><div class="out"><div id="sum"></div><p><button id="copy">Copier le retour</button> <button id="reset">Tout effacer</button></p></div></div>
 <script>
 const KEY='bestiaire_v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coherence du jeu</title>
+<title>Cohérence du jeu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--encre:#221834;--papier:#fff3e0;--accent:#d8456b;--ok:#2f8f5b}
@@ -31,7 +31,7 @@ pre,textarea,input,select{max-width:100%}
 </style><script src="verdicts.js"></script>
 </head><body>
 <h1>Chasse aux incoherences</h1>
-<p class="lead">Releve de l'agent de la coherence : logique, règles, animations, graphismes, textes. Chaque point est classe Corrige ou Reste. Les règles corrigees sont verrouillees par des tests en lot (src/coherence_tests.rs et l'invariant « un KO ne se releve jamais » du soak, 4000 parties de tous les modes, 1 a 8 joueurs). Pour chaque point : Valider ou À refaire (+ remarque), puis genere le texte et colle-le dans le chat.</p>
+<p class="lead">Releve de l'agent de la cohérence : logique, règles, animations, graphismes, textes. Chaque point est classe Corrige ou Reste. Les règles corrigees sont verrouillees par des tests en lot (src/cohérence_tests.rs et l'invariant « un KO ne se releve jamais » du soak, 4000 parties de tous les modes, 1 a 8 joueurs). Pour chaque point : Valider ou À refaire (+ remarque), puis genere le texte et colle-le dans le chat.</p>
 <div class="g" id="g"></div>
 <button class="gen" onclick="out()">Generer mon texte</button><div id="o"></div>
 <script>
