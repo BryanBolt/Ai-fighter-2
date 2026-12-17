@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /propositions/
+Disallow: /admin/
+Sitemap: https://inkrise.unixel.fr/sitemap.xml

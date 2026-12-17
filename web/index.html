@@ -12,7 +12,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>[TEST] InkRise : the Stickman Ascension</title>
+<title>[TEST] InkRise : the Stickman Ascension | Jeu de combat de stickmen gratuit en ligne</title>
+<meta name="description" content="InkRise, jeu de combat de stickmen gratuit dans le navigateur : gravis la tour, enchaîne les coups, affronte les boss, seul ou jusqu'à 4 en ligne. Sans compte ni installation.">
+<link rel="canonical" href="https://inkrise.unixel.fr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InkRise">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="InkRise : the Stickman Ascension">
+<meta property="og:description" content="InkRise, jeu de combat de stickmen gratuit dans le navigateur : gravis la tour, enchaîne les coups, affronte les boss, seul ou jusqu'à 4 en ligne. Sans compte ni installation.">
+<meta property="og:url" content="https://inkrise.unixel.fr/">
+<meta property="og:image" content="https://inkrise.unixel.fr/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "InkRise : the Stickman Ascension", "url": "https://inkrise.unixel.fr/", "description": "InkRise, jeu de combat de stickmen gratuit dans le navigateur : gravis la tour, enchaîne les coups, affronte les boss, seul ou jusqu'à 4 en ligne. Sans compte ni installation.", "image": "https://inkrise.unixel.fr/og.jpg", "inLanguage": "fr", "genre": ["Beat 'em up", "Combat"], "gamePlatform": ["Navigateur web", "Android", "iOS", "Windows"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": ["SinglePlayer", "CoOp"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <style>
   /* Jeu plein ecran : papier clair, encre sombre, accent rouge sceau. Un seul look, voulu. */
   :root { --paper: #fff3e0; --ink: #221834; --seal: #d8456b; color-scheme: light; }
@@ -84,6 +97,7 @@
 <body>
 
 <canvas id="glcanvas" tabindex="1" role="application" aria-label="InkRise : the Stickman Ascension : jeu de combat. Fleches ou stick pour bouger, A pour frapper. Options, Accessibilite : texte plus grand, daltonisme, une main, sous-titres des sons."></canvas>
+<noscript><h1>InkRise : the Stickman Ascension</h1><p>InkRise, jeu de combat de stickmen gratuit dans le navigateur : gravis la tour, enchaîne les coups, affronte les boss, seul ou jusqu'à 4 en ligne. Sans compte ni installation.</p><p>Active JavaScript pour jouer.</p></noscript>
 <div id="loading" role="status" aria-label="Chargement"><div class="stage"><svg class="wm" viewBox="-0.8 -0.8 32.20 7.60" role="img" aria-label="InkRise"><g fill="none" stroke="#fff3e0" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round"><g class="l" style="--i:0"><path d="M0.00 0.00 L0.00 6.00"/></g><g class="l" style="--i:1"><path d="M1.70 6.00 L1.70 0.00 L5.70 6.00 L5.70 0.00"/></g><g class="l" style="--i:2"><path d="M7.40 0.00 L7.40 6.00"/><path d="M11.40 0.00 L7.40 3.00 L11.40 6.00"/></g><g stroke="#d8456b"><g class="l two" style="--i:3"><path d="M13.10 6.00 L13.10 0.00 L16.10 0.00 L17.10 1.00 L17.10 2.00 L16.10 3.00 L13.10 3.00"/><path d="M15.10 3.00 L17.10 6.00"/></g><g class="l two" style="--i:4"><path d="M18.80 0.00 L18.80 6.00"/></g><g class="l two" style="--i:5"><path d="M24.50 0.00 L20.50 0.00 L20.50 3.00 L24.50 3.00 L24.50 6.00 L20.50 6.00"/></g><g class="l two" style="--i:6"><path d="M30.20 0.00 L26.20 0.00 L26.20 6.00 L30.20 6.00"/><path d="M26.20 3.00 L29.20 3.00"/></g></g></g></svg><div class="sub">the Stickman Ascension</div><canvas id="ld-scene" role="img" aria-label="Extrait de combat du jeu devant une haute tour"></canvas><div class="rail" role="progressbar" aria-valuemin="0" aria-valuemax="100"><b id="ld-bar"></b></div></div></div>
 <script id="afh-boot">
 // Attente vivante, des le premier octet de la page (avant le wasm) : reveil du serveur gratuit en parallele du telechargement,

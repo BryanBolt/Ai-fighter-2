@@ -1,7 +1,7 @@
 {
   "name": "InkRise : the Stickman Ascension (TEST)",
   "short_name": "InkRise TEST",
-  "description": "Jeu de combat de batonnets : coups, supers, daemons, en ligne.",
+  "description": "Jeu de combat de stickmen : coups, supers, daemons, boss, coop en ligne.",
   "id": "/",
   "lang": "fr",
   "categories": ["games"],
