@@ -1,1 +1,1 @@
-publication 2026-12-17 14:32:44 canal=test commit=72687db63fc4c33fde59d40a0ad813862bfe5c06 numero=t151 build_id=fd3719b48a079e31 (dans le wasm : oui) protocole=104 wasm=8616428 octets sha256=0e1c4ba160b7be841fbfb92ed80b0bbe17cf0efde2abf060976b4848b95930e2
+publication 2026-12-17 18:17:19 canal=test commit=b366c6339fd3a0020885308f6a9f177b2f07473b numero=t152 build_id=2ef31f825a1d6438 (dans le wasm : oui) protocole=105 wasm=8628685 octets sha256=17db5ac4dcc140d14a5acdb384e517c29f5ff78f267e0b2b020627c38d599864

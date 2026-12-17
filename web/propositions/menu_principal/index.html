@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InkRise : maquette du menu principal</title>
+<style>
+  html,body{margin:0;height:100%;background:#120a1c;overflow:hidden;font-family:Nunito,Quicksand,"Segoe UI",sans-serif;user-select:none}
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;overflow:hidden;
+    background:linear-gradient(#2b1b44,#3a2152 60%,#1d1230)}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.45) saturate(1.2)}
+  #tint{position:absolute;inset:0;background:linear-gradient(#2b1b44cc,#3a215266 55%,#150d22ee)}
+  #logo{position:absolute;left:0;right:0;top:22px;text-align:center;color:#fbeed6;font-size:64px;letter-spacing:2px;font-weight:300}
+  #logo b{color:#e0457f;font-weight:300}
+  #logo small{display:block;font-size:19px;letter-spacing:1px;margin-top:-6px;opacity:.9}
+  #cable{position:absolute;left:-10px;right:-10px;top:150px;height:5px;background:#120a1c;border-radius:3px}
+  .sign{position:absolute;top:152px;width:0;height:0;transform-origin:0 0;cursor:pointer}
+  .sign i{position:absolute;top:0;width:4px;height:var(--c);background:#120a1c;border-radius:2px}
+  .sign i:first-child{left:calc(var(--w)*-.36)} .sign i:nth-child(2){left:calc(var(--w)*.36)}
+  .board{position:absolute;top:var(--c);left:calc(var(--w)*-.5);width:var(--w);height:var(--h);box-sizing:border-box;
+    display:flex;align-items:center;justify-content:center;border-radius:16px;border:5px solid #120a1c;
+    background:#fbeed6;color:#2b1b44;font-weight:800;font-size:var(--f);letter-spacing:1px;
+    box-shadow:0 8px 0 #120a1c55;transition:background .12s,color .12s,box-shadow .12s}
+  .sign.on .board{background:#d53a77;color:#fff;box-shadow:0 0 0 4px #fbeed6,0 0 46px #e0457f}
+  #ground{position:absolute;left:0;right:0;top:640px;bottom:0;background:#150d22}
+  #hero{position:absolute;top:412px;left:0;width:160px;height:230px;margin-left:-80px;transition:left .16s cubic-bezier(.2,1.4,.4,1)}
+  #hero svg{width:100%;height:100%;overflow:visible;animation:bob .9s ease-in-out infinite alternate}
+  #hero.hit svg{animation:none;transform:translateY(-74px);transition:transform .08s ease-out}
+  #hero .up{display:none} #hero.hit .up{display:inline} #hero.hit .guard{display:none}
+  @keyframes bob{to{transform:translateY(5px)}}
+  #shadow{position:absolute;top:634px;width:120px;height:14px;margin-left:-60px;border-radius:50%;background:#0008;transition:left .16s}
+  #hint{position:absolute;left:0;right:0;top:662px;text-align:center;color:#fbeed6;font-size:22px}
+  #keys{position:absolute;right:18px;top:690px;color:#fbeed688;font-size:14px}
+  .drop{position:absolute;width:14px;height:14px;border-radius:50%;background:#120a1c;pointer-events:none}
+  #wipe{position:absolute;inset:0;background:#120a1c;clip-path:circle(0 at 50% 50%);display:flex;align-items:center;justify-content:center;
+    color:#fbeed6;font-size:72px;font-weight:800;letter-spacing:3px;pointer-events:none}
+  .shake{animation:shake .28s}
+  @keyframes shake{20%{transform:var(--s) translate(-9px,6px)}40%{transform:var(--s) translate(8px,-7px)}60%{transform:var(--s) translate(-5px,-3px)}80%{transform:var(--s) translate(4px,3px)}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video src="boucle.mp4" autoplay loop muted playsinline></video>
+  <div id="tint"></div>
+  <div id="logo">Ink<b>Rise</b><small>the Stickman Ascension</small></div>
+  <div id="cable"></div>
+  <div id="ground"></div>
+  <div id="shadow"></div>
+  <div id="hero"><svg viewBox="0 0 160 230" fill="none" stroke="#e6a800" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="84" cy="34" r="30" fill="#e6a800" stroke="none"/>
+    <path d="M80 64 L74 140"/>
+    <g class="guard"><path d="M78 80 L104 104 L112 72"/><path d="M78 82 L96 116 L104 90"/><path d="M74 140 L52 180 L30 222"/><path d="M74 140 L98 182 L96 224"/></g>
+    <g class="up"><path d="M78 80 L108 60 L112 -6"/><path d="M78 82 L60 112 L74 124"/><path d="M74 140 L60 184 L50 224"/><path d="M74 140 L100 170 L92 214"/></g>
+  </svg></div>
+  <div id="hint"></div>
+  <div id="keys">← → pour choisir · Entrée, Espace ou clic pour frapper · V : fond vidéo</div>
+  <div id="wipe"></div>
+</div>
+<script>
+const ITEMS = [ // x, largeur, hauteur, chaîne, taille texte
+  ["EN LIGNE", "Jouer avec tes amis", 190, 190, 76, 70, 26],
+  ["MODES", "Ascension, défis", 410, 170, 76, 96, 26],
+  ["JOUER", "L'Acte 1 : de la ruelle au boss Verrou, avec Kaze", 640, 250, 108, 62, 46],
+  ["HÉROS", "Choisis ton combattant", 870, 170, 76, 96, 26],
+  ["OPTIONS", "Son, écran, commandes", 1090, 190, 76, 70, 26],
+];
+const $ = id => document.getElementById(id), stage = $("stage");
+const signs = ITEMS.map(([t, , x, w, h, c, f], i) => {
+  const el = document.createElement("div");
+  el.className = "sign"; el.style.cssText = `left:${x}px;--w:${w}px;--h:${h}px;--c:${c}px;--f:${f}px`;
+  el.innerHTML = `<i></i><i></i><div class="board">${t}</div>`;
+  el.onmouseenter = () => select(i);
+  el.onclick = () => { select(i); punch(); };
+  stage.insertBefore(el, $("ground"));
+  return { el, a: 0, v: 0, len: c + h };
+});
+let sel = -1, busy = false, ac;
+
+// sons fabriqués sur place (aucun fichier) : tic au survol, choc à la frappe
+function tone(f0, f1, dur, gain, type) {
+  ac ??= new AudioContext();
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+function select(i) {
+  if (busy || i === sel) return;
+  if (sel >= 0) { signs[sel].el.classList.remove("on"); tone(700, 500, .04, .05, "triangle"); }
+  sel = i; const s = signs[i]; s.el.classList.add("on"); s.v += 1.2;
+  const x = ITEMS[i][2] - 22; // le poing levé est à droite de l'axe du corps
+  $("hero").style.left = $("shadow").style.left = x + "px";
+  $("hint").textContent = ITEMS[i][1];
+}
+function punch() {
+  if (busy) return; busy = true;
+  const s = signs[sel], [t, , x] = ITEMS[sel];
+  $("hero").classList.add("hit");
+  setTimeout(() => { // impact
+    s.v += 11; tone(150, 38, .22, .5, "sine"); tone(900, 120, .07, .15, "square");
+    navigator.vibrate?.(40);
+    stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
+    for (let k = 0; k < 16; k++) { // gouttes d'encre
+      const d = document.createElement("div"); d.className = "drop"; stage.appendChild(d);
+      const a = Math.random() * 6.28, r = 60 + Math.random() * 170, y0 = 152 + s.len;
+      d.animate([{ transform: `translate(${x}px,${y0}px) scale(1.4)` },
+                 { transform: `translate(${x + Math.cos(a) * r}px,${y0 + Math.sin(a) * r + 120}px) scale(.2)`, opacity: 0 }],
+                { duration: 480, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = () => d.remove();
+    }
+  }, 80);
+  setTimeout(() => $("hero").classList.remove("hit"), 240);
+  setTimeout(() => { // tache d'encre qui couvre l'écran : c'est ici que le jeu changerait d'écran
+    const w = $("wipe"); w.textContent = t; w.style.clipPath = "";
+    const o = `${x}px ${152 + s.len}px`;
+    w.animate([{ clipPath: `circle(0 at ${o})` }, { clipPath: `circle(1500px at ${o})`, offset: .3 },
+               { clipPath: `circle(1500px at ${o})`, offset: .75 }, { clipPath: `circle(0 at ${o})` }],
+              { duration: 1500, easing: "ease-in-out" }).onfinish = () => busy = false;
+  }, 380);
+}
+// balancement : un pendule amorti par panneau, plus un peu de vent
+let last = performance.now();
+(function frame(now) {
+  const dt = Math.min(.033, (now - last) / 1000); last = now;
+  signs.forEach((s, i) => {
+    s.v += (-38 * s.a - 2.2 * s.v + .5 * Math.sin(now / 900 + i * 1.7)) * dt; s.a += s.v * dt;
+    s.el.style.transform = `rotate(${s.a * 8}deg)`;
+  });
+  requestAnimationFrame(frame);
+})(last);
+addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") select(Math.max(0, sel - 1));
+  else if (e.key === "ArrowRight") select(Math.min(ITEMS.length - 1, sel + 1));
+  else if (e.key === "Enter" || e.key === " ") punch();
+  else if (e.key.toLowerCase() === "v") { const v = document.querySelector("video"); v.hidden = !v.hidden; }
+});
+function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.setProperty("--s", `scale(${k})`); stage.style.transform = `scale(${k})`; }
+addEventListener("resize", fit); fit(); select(2);
+</script>
+</body>
+</html>
