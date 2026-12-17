@@ -938,6 +938,70 @@
     sigToast("En attente d'envoi");
     sigFlush(false);
   }
+  // Parties envoyees (reglage « Envoyer mes parties », eteint par defaut ; src/etage_journal.rs) : le jeu donne l'image de simulation
+  // courante (`_img`, suffixe p = pause) et, en fin de niveau, le journal (`_partie`). Remarques : la RECONNAISSANCE VOCALE DU NAVIGATEUR
+  // transforme la voix en texte ; aucun son n'est enregistre ni envoye, seulement le texte, date de l'image ou la phrase a commence.
+  // Sans reconnaissance vocale : un champ de texte pendant la pause. POST /parties (server/parties.js).
+  var pa = { on: false, img: 0, pause: false, t: 0, rem: [], txt: { micro: "Dicter une remarque", ecoute: "J'écoute", remarque: "Écris ta remarque", ajouter: "Ajouter", notee: "Remarque notée" }, rec: null, ecoute: false, debut: {}, ui: null };
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function paUi() {
+    if (pa.ui) return pa.ui;
+    var mic = document.createElement("button"); mic.id = "afh-mic"; mic.type = "button"; mic.hidden = true;
+    mic.style.cssText = "position:fixed;top:calc(103px + env(safe-area-inset-top,0px));right:calc(80px + env(safe-area-inset-right,0px));z-index:40;width:48px;height:48px;border-radius:24px;border:2px solid rgba(255,243,224,.7);background:rgba(30,20,28,.55);color:#fff3e0;font:600 18px/1 sans-serif;padding:0;touch-action:manipulation";
+    mic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block;margin:auto"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    mic.onmousedown = function (e) { e.preventDefault(); }; // le clavier reste au jeu
+    mic.onclick = function (e) { e.preventDefault(); paMicro(); mic.blur(); };
+    var f = document.createElement("form"); f.id = "afh-remarque"; f.hidden = true;
+    f.style.cssText = "position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;gap:6px";
+    var inp = document.createElement("input"); inp.maxLength = 500; inp.style.cssText = "width:min(60vw,360px);font:15px sans-serif;padding:6px 8px;border-radius:8px;border:1px solid #888";
+    var b = document.createElement("button"); b.type = "submit"; b.style.cssText = "font:600 15px sans-serif;padding:6px 12px;border-radius:8px";
+    f.appendChild(inp); f.appendChild(b);
+    f.onsubmit = function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) { pa.rem.push({ image: pa.img, texte: v.slice(0, 500), voix: false }); inp.value = ""; sigToast(pa.txt.notee); } };
+    ["keydown", "keyup", "keypress"].forEach(function (k) { inp.addEventListener(k, function (e) { e.stopPropagation(); }); }); // les touches restent au champ
+    document.body.appendChild(mic); document.body.appendChild(f);
+    pa.ui = { mic: mic, f: f, inp: inp, b: b };
+    return pa.ui;
+  }
+  function paMaj() {
+    var u = paUi(), enJeu = pa.on && Date.now() - pa.t < 1500;
+    u.mic.hidden = !(enJeu && SR);
+    u.mic.setAttribute("aria-label", pa.ecoute ? pa.txt.ecoute : pa.txt.micro); u.mic.title = u.mic.getAttribute("aria-label");
+    u.mic.style.background = pa.ecoute ? "rgba(200,40,40,.85)" : "rgba(30,20,28,.55)"; // temoin visible : rouge tant qu'il ecoute
+    u.f.hidden = !(enJeu && !SR && pa.pause);
+    u.inp.placeholder = pa.txt.remarque; u.b.textContent = pa.txt.ajouter;
+    if (!enJeu && pa.ecoute) paStop();
+  }
+  function paStop() { pa.ecoute = false; try { if (pa.rec) pa.rec.stop(); } catch (e) {} }
+  function paMicro() {
+    if (!SR) return;
+    if (pa.ecoute) { paStop(); paMaj(); return; }
+    // Le micro ne s'allume que sur cet appui ; le navigateur demande sa permission.
+    var r = pa.rec = new SR(); r.lang = "fr-FR"; r.continuous = true; r.interimResults = true; pa.debut = {};
+    r.onresult = function (e) {
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (!(i in pa.debut)) pa.debut[i] = pa.img; // image ou la phrase a commence (premier resultat partiel)
+        if (e.results[i].isFinal) { var t = String(e.results[i][0].transcript || "").trim(); if (t && pa.rem.length < 200) pa.rem.push({ image: pa.debut[i], texte: t.slice(0, 500), voix: true }); }
+      }
+    };
+    r.onend = function () { if (pa.ecoute && pa.rec === r) { try { r.start(); } catch (e) { pa.ecoute = false; paMaj(); } } }; // continu : relance apres un silence
+    r.onerror = function (e) { if (e.error === "not-allowed" || e.error === "service-not-allowed") { pa.ecoute = false; paMaj(); } };
+    try { r.start(); pa.ecoute = true; } catch (e) { pa.ecoute = false; }
+    paMaj();
+  }
+  function paImg(v) {
+    var n = parseInt(v, 10); if (!(n >= 0)) return;
+    if (n < pa.img) pa.rem = []; // nouveau niveau : les remarques d'un niveau quitte sans fin ne partent pas
+    pa.img = n; pa.pause = /p$/.test(v); var vu = Date.now() - pa.t < 1500; pa.t = Date.now();
+    if (!vu || pa.pause !== paImg.p) paMaj(); paImg.p = pa.pause;
+  }
+  function paEnvoi(json) {
+    pa.t = 0; paMaj();
+    if (!url || !pa.on) return;
+    var m = null; try { m = JSON.parse(json); } catch (e) { return; }
+    m.remarques = pa.rem.splice(0, pa.rem.length); pa.img = 0;
+    try { fetch(url.replace(/\/report$/, "/parties"), { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify(m) }).catch(function () {}); } catch (e) {}
+  }
+  setInterval(function () { if (pa.on) paMaj(); }, 1000);
   window.addEventListener("online", function () { sigFlush(true); });
   setTimeout(function () { sigFlush(true); }, 6000);
   setInterval(function () { sigFlush(true); }, 60000);
@@ -952,6 +1016,10 @@
       if (k === "_comment") { comment = String(v).slice(0, 300); return; }
       if (k === "_tel") { telPost(String(v)); return; }   // telemetrie de jeu (JSON) : POST /telemetry ; `cap` = joindre une miniature JPEG du canvas
       if (k === "_don") { donPost(String(v)); return; }   // donnees de jeu anonymes (JSON) : POST /donnees
+      if (k === "_img") { paImg(String(v)); return; }   // image de simulation courante (dater les remarques), seulement si « Envoyer mes parties »
+      if (k === "_partie") { paEnvoi(String(v)); return; }   // journal du niveau fini : + remarques, POST /parties
+      if (k === "_parties_on") { pa.on = v === "1"; if (!pa.on) { pa.rem = []; paStop(); } paMaj(); return; }
+      if (k === "_parties_txt") { try { var tx = JSON.parse(String(v)); for (var q in pa.txt) if (typeof tx[q] === "string") pa.txt[q] = tx[q]; } catch (e) {} return; }
       ctx[k.slice(0, 32)] = String(v).slice(0, 120);
     },
     config: function (v) { on = !!v; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} },
@@ -1581,7 +1649,7 @@ miniquad_add_plugin({
         if (kind === 9) s = String(new URLSearchParams(location.search).get("transition") || "").slice(0, 12); // ?transition=droite|montee|descente|chute|glissade : apercu en boucle
         if (kind === 11) s = String(new URLSearchParams(location.search).get("mode") || "").slice(0, 12); // ?mode=histoire : campagne cachee
         if (kind === 12) s = String(new URLSearchParams(location.search).get("corps") || "").slice(0, 4); // ?corps=2 : ancien systeme de corps (corps v3 par defaut ; labo, etage, essai)
-        if (kind === 14) s = String(new URLSearchParams(location.search).get("parcours") || "").replace(/[^0-9]/g, "").slice(0, 2); // ?labo=etage&parcours=1 : parcours de plusieurs niveaux
+        if (kind === 14) s = String(new URLSearchParams(location.search).get("parcours") || "").replace(/[^a-z0-9]/gi, "").slice(0, 12); // ?parcours=acte2 (ou =1) : parcours de plusieurs niveaux
         if (kind === 16) s = String(new URLSearchParams(location.search).get("graine") || "").replace(/[^0-9]/g, "").slice(0, 12); // ?labo=etage&graine=123456 : rejouer la meme partie (vagues composees)
         if (kind === 17) s = String(new URLSearchParams(location.search).get("reglages") || "").replace(/[^a-z0-9_.:;=,\- ]/gi, "").slice(0, 500); // ?labo=coups&reglages=ejection_lourd:1.5;zoom_impact:2 : jeu de reglages de sensation colle dans le labo des coups
         if (kind === 15) s = String(new URLSearchParams(location.search).get("ambiance") || "").replace(/[^a-z0-9_]/gi, "").slice(0, 16); // ?labo=etage&ambiance=orage : variante d'ambiance imposee (meteo, heure)

@@ -24,6 +24,7 @@ export const DEFAULTS = {
   vote: { keep: 500000, maxFiles: 500000, maxBytes: 20 * MB, maxAgeMs: 3650 * 86400e3 }, // gouttes de l'Atelier : jamais purgees par l'age
   idee: { keep: 5000, maxFiles: 5000, maxBytes: 5 * MB, maxAgeMs: 365 * 86400e3 },
   rec: { keep: 40, maxFiles: 40, maxBytes: 120 * MB, maxAgeMs: 30 * 86400e3 },
+  journal: { keep: 200, maxFiles: 200, maxBytes: 25 * MB, maxAgeMs: 90 * 86400e3 }, // parties envoyees (parties.js)
 };
 export const TOTAL_MAX_BYTES = 300 * MB;
 const PG_RETRY_MS = 60_000;

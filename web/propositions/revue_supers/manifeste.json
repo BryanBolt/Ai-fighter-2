@@ -1,0 +1,317 @@
+[
+ {
+  "id": "01_averse_battante",
+  "nom": "Averse battante",
+  "commande": "Super seul (ou vers l'ennemi)",
+  "ki": "35",
+  "degats": "60",
+  "fichier": "01_averse_battante.webp",
+  "duree_images": 302
+ },
+ {
+  "id": "01_rafale",
+  "nom": "Rafale",
+  "commande": "Super seul",
+  "ki": "30",
+  "degats": "46",
+  "fichier": "01_rafale.webp",
+  "duree_images": 162
+ },
+ {
+  "id": "02_escalier_brise",
+  "nom": "Escalier brisé",
+  "commande": "haut + Super",
+  "ki": "35",
+  "degats": "54,5",
+  "fichier": "02_escalier_brise.webp",
+  "duree_images": 250
+ },
+ {
+  "id": "02_uppercut_de_ki",
+  "nom": "Uppercut de Ki",
+  "commande": "haut + Super",
+  "ki": "25",
+  "degats": "40",
+  "fichier": "02_uppercut_de_ki.webp",
+  "duree_images": 72
+ },
+ {
+  "id": "03_percee_eclair",
+  "nom": "Percée éclair",
+  "commande": "vers l'ennemi + Super",
+  "ki": "30",
+  "degats": "46,5",
+  "fichier": "03_percee_eclair.webp",
+  "duree_images": 134
+ },
+ {
+  "id": "03_souffle_d_encre",
+  "nom": "Souffle d'encre",
+  "commande": "bas + Super",
+  "ki": "40",
+  "degats": "43 par ennemi",
+  "fichier": "03_souffle_d_encre.webp",
+  "duree_images": 216
+ },
+ {
+  "id": "04_paume",
+  "nom": "Paume qui repousse",
+  "commande": "dos à l'ennemi + Super",
+  "ki": "20",
+  "degats": "29",
+  "fichier": "04_paume.webp",
+  "duree_images": 150
+ },
+ {
+  "id": "04_sphere_plaquee",
+  "nom": "Sphère plaquée",
+  "commande": "Garde + Super",
+  "ki": "35",
+  "degats": "48",
+  "fichier": "04_sphere_plaquee.webp",
+  "duree_images": 208
+ },
+ {
+  "id": "05_aura",
+  "nom": "Aura de dégagement",
+  "commande": "bas + Super",
+  "ki": "35",
+  "degats": "30",
+  "fichier": "05_aura.webp",
+  "duree_images": 148
+ },
+ {
+  "id": "05_coup_de_belier",
+  "nom": "Coup de bélier",
+  "commande": "opposé à l'ennemi + Super",
+  "ki": "30",
+  "degats": "42",
+  "fichier": "05_coup_de_belier.webp",
+  "duree_images": 212
+ },
+ {
+  "id": "06_eveil",
+  "nom": "Éveil (transformation)",
+  "commande": "Garde + Super",
+  "ki": "40",
+  "degats": "renfort x1,3",
+  "fichier": "06_eveil.webp",
+  "duree_images": 144
+ },
+ {
+  "id": "07_limiteur_leve",
+  "nom": "Limiteur levé",
+  "commande": "Garde + bas + Super",
+  "ki": "15 % de vie",
+  "degats": "renfort x1,6",
+  "fichier": "07_limiteur_leve.webp",
+  "duree_images": 128
+ },
+ {
+  "id": "08_lame_de_ki",
+  "nom": "Lame de Ki",
+  "commande": "haut + vers l'ennemi + Super",
+  "ki": "25",
+  "degats": "30",
+  "fichier": "08_lame_de_ki.webp",
+  "duree_images": 150
+ },
+ {
+  "id": "09_sphere_plaquee",
+  "nom": "Sphère plaquée",
+  "commande": "haut + dos + Super",
+  "ki": "30",
+  "degats": "8 + 24",
+  "fichier": "09_sphere_plaquee.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "10_pieds_tournoyants",
+  "nom": "Pieds tournoyants",
+  "commande": "bas + vers l'ennemi + Super",
+  "ki": "30",
+  "degats": "7 + 7 + 22",
+  "fichier": "10_pieds_tournoyants.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "11_points_vitaux",
+  "nom": "Points vitaux",
+  "commande": "bas + dos + Super",
+  "ki": "25",
+  "degats": "4 x 3 + 26 retardé",
+  "fichier": "11_points_vitaux.webp",
+  "duree_images": 168
+ },
+ {
+  "id": "12_main_d_eclairs",
+  "nom": "Main d'éclairs",
+  "commande": "Garde + vers l'ennemi + Super",
+  "ki": "30",
+  "degats": "32",
+  "fichier": "12_main_d_eclairs.webp",
+  "duree_images": 160
+ },
+ {
+  "id": "13_poing_charge",
+  "nom": "Poing chargé",
+  "commande": "Garde + dos + Super",
+  "ki": "25",
+  "degats": "32",
+  "fichier": "13_poing_charge.webp",
+  "duree_images": 156
+ },
+ {
+  "id": "40_onde_chargee",
+  "nom": "Onde chargée",
+  "commande": "Pouvoir tenu (neutre)",
+  "ki": "40",
+  "degats": "7 x 5 + 28 = 63 par cible (73 chargée)",
+  "fichier": "40_onde_chargee.webp",
+  "duree_images": 156
+ },
+ {
+  "id": "41_grande_sphere",
+  "nom": "Grande sphère",
+  "commande": "haut + Pouvoir",
+  "ki": "45",
+  "degats": "4 x 9 + 28 = 64 par cible",
+  "fichier": "41_grande_sphere.webp",
+  "duree_images": 162
+ },
+ {
+  "id": "42_disque_tranchant",
+  "nom": "Disque tranchant",
+  "commande": "vers l'ennemi + Pouvoir",
+  "ki": "35",
+  "degats": "30 + 34 = 64 par cible",
+  "fichier": "42_disque_tranchant.webp",
+  "duree_images": 144
+ },
+ {
+  "id": "43_colonne_de_feu",
+  "nom": "Colonne de feu",
+  "commande": "bas + Pouvoir",
+  "ki": "35",
+  "degats": "4 x 7 + 34 = 62",
+  "fichier": "43_colonne_de_feu.webp",
+  "duree_images": 144
+ },
+ {
+  "id": "44_lame_rasante",
+  "nom": "Lame rasante",
+  "commande": "dos à l'ennemi + Pouvoir",
+  "ki": "35",
+  "degats": "22 + 42 = 64 par cible",
+  "fichier": "44_lame_rasante.webp",
+  "duree_images": 140
+ },
+ {
+  "id": "45_piliers_de_pierre",
+  "nom": "Piliers de pierre",
+  "commande": "Garde + Pouvoir",
+  "ki": "30",
+  "degats": "17 ou 34 + 43 = 60 à 77 par cible",
+  "fichier": "45_piliers_de_pierre.webp",
+  "duree_images": 126
+ },
+ {
+  "id": "50_grele_de_poings",
+  "nom": "Grêle de poings",
+  "commande": "bas + vers l'ennemi + Pouvoir",
+  "ki": "40",
+  "degats": "25 x 1,6 + 24 = 64 (40 coups : 96, 60 coups : 141)",
+  "fichier": "50_grele_de_poings.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "51_jet_tenu",
+  "nom": "Jet tenu",
+  "commande": "haut + vers l'ennemi + Pouvoir",
+  "ki": "40",
+  "degats": "25 x 1,6 + 24 = 64 (40 : 96, 60 : 141)",
+  "fichier": "51_jet_tenu.webp",
+  "duree_images": 158
+ },
+ {
+  "id": "52_tourbillon_lacerant",
+  "nom": "Tourbillon lacérant",
+  "commande": "bas + dos à l'ennemi + Pouvoir",
+  "ki": "40",
+  "degats": "25 x 1,6 + 24 = 64 (40 : 96, 60 : 141)",
+  "fichier": "52_tourbillon_lacerant.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "53_foudre_en_chaine",
+  "nom": "Foudre en chaîne",
+  "commande": "haut + dos à l'ennemi + Pouvoir",
+  "ki": "40",
+  "degats": "25 sauts x 1,6 + 24 (40 : 96, 60 : 141)",
+  "fichier": "53_foudre_en_chaine.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "54_pluie_de_roches",
+  "nom": "Pluie de roches",
+  "commande": "Garde + vers l'ennemi + Pouvoir",
+  "ki": "40",
+  "degats": "10 / 15 / 20 roches x 6 + 26 / 36 / 52",
+  "fichier": "54_pluie_de_roches.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "55_comete",
+  "nom": "Comète",
+  "commande": "Garde + dos à l'ennemi + Pouvoir",
+  "ki": "45",
+  "degats": "64 / 96 / 141 + éclats",
+  "fichier": "55_comete.webp",
+  "duree_images": 152
+ },
+ {
+  "id": "56_traits_d_encre",
+  "nom": "Traits d'encre",
+  "commande": "Garde + haut + Pouvoir",
+  "ki": "40",
+  "degats": "25 x 1,6 + 24 = 64 (40 : 96, 60 : 141), marque",
+  "fichier": "56_traits_d_encre.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "57_grele_de_glace",
+  "nom": "Grêle de glace",
+  "commande": "Garde + bas + Pouvoir",
+  "ki": "40",
+  "degats": "25 x 1,6 + 24 = 64 (40 : 96, 60 : 141)",
+  "fichier": "57_grele_de_glace.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "58_onde_palier_plein",
+  "nom": "Onde chargée, palier plein",
+  "commande": "Pouvoir tenu (3 crans)",
+  "ki": "40 + 20 + 20",
+  "degats": "63 x 2,2 + explosion 12",
+  "fichier": "58_onde_palier_plein.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "59_grele_de_poings_pleine",
+  "nom": "Grêle de poings, palier plein (60 coups)",
+  "commande": "bas + vers l'ennemi + Pouvoir tenu",
+  "ki": "80",
+  "degats": "60 x 1,6 + 45 = 141",
+  "fichier": "59_grele_de_poings_pleine.webp",
+  "duree_images": 170
+ },
+ {
+  "id": "60_comete_pleine",
+  "nom": "Comète, palier plein",
+  "commande": "Garde + dos + Pouvoir tenu",
+  "ki": "90",
+  "degats": "141 + éclats",
+  "fichier": "60_comete_pleine.webp",
+  "duree_images": 170
+ }
+]
