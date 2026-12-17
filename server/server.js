@@ -20,7 +20,7 @@ import { createStockage } from './stockage.js';
 import { createDonnees } from './donnees.js';
 import { createParties } from './parties.js';
 
-export const PROTOCOL_VERSION = 105; // seul sur sa ligne (17/12) : historique dans docs/PROTOCOLE_HISTORIQUE.md
+export const PROTOCOL_VERSION = 106; // seul sur sa ligne (17/12) : historique dans docs/PROTOCOLE_HISTORIQUE.md
 const COMPAT_VERSIONS = [PROTOCOL_VERSION]; // derive de PROTOCOL_VERSION : ne peut plus diverger (v8 etait refuse par erreur, ancienne valeur [7]) ; // protocole 7 : les clients 1 a 6 n'ont pas la meme table de coups (et 1 a 4 ne savent pas lire des salons de 8 places), ils doivent se mettre a jour
 const HOSTED_SIZE = 2; // taille par defaut d une partie hebergee (anciens clients) ; le client actuel demande 4 avec `size` (places vides dormantes)
 const HOSTED_MIN = 2; // taille minimale demandable
